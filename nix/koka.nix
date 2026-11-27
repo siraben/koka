@@ -107,7 +107,7 @@ haskellPackages.mkDerivation {
     cp -a lib $out/share/koka/v${version}
     ln -s ${kklib.dev}/share/koka/v${version}/kklib $out/share/koka/v${version}
     wrapProgram "$out/bin/koka" \
-      --set CC "${lib.getBin cc}/bin/${cc.targetPrefix}cc" \
+      --set CC "${lib.getBin cc}/bin/${cc.targetPrefix}${if cc.isGNU then "gcc" else if cc.isClang then "clang" else "cc"}" \
       --prefix PATH : "${lib.makeSearchPath "bin" runtimeDeps}"
   '';
 
