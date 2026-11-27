@@ -27,7 +27,7 @@ import System.IO.Error    ( catchIOError )
 import System.Process     ( readProcessWithExitCode )
 
 import Platform.Config    ( version )
-import Common.Syntax      ( Target(..) )
+import Common.Syntax      ( Target(..), TargetPlatform(..) )
 import Compile.Options
 import Compile.Project.Manifest
 import Compile.Project.Lock
@@ -212,9 +212,9 @@ buildish cmd flags args compile dir resolved
            do srcHash <- hashSourceDirs dir (manSourceDirs man)
               let key = CacheKey
                           { ckKokaVersion = version
-                          , ckTarget      = show (target flags)
-                          , ckTargetOS    = targetOS flags
-                          , ckTargetArch  = targetArch flags
+                          , ckTarget      = show (targetFromFlags flags)
+                          , ckTargetOS    = tplOS (targetPlatformFromFlags flags)
+                          , ckTargetArch  = tplArch (targetPlatformFromFlags flags)
                           , ckProfile     = buildProfile flags
                           , ckFlagsHash   = flagsHash flags
                           , ckLockHash    = hashString (renderLock (resLock resolved))

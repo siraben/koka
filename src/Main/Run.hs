@@ -117,7 +117,7 @@ withStats flags action
        ok <- action
        t1 <- getCurrentTime
        statsSetTotal (realToFrac (diffUTCTime t1 t0) * 1000.0)
-       statsEmit (statsFormat flags) (statsFile flags) version (show (target flags))
+       statsEmit (statsFormat flags) (statsFile flags) version (show (targetFromFlags flags))
        return ok
 
 
