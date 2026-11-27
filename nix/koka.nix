@@ -21,8 +21,8 @@ let
   mimalloc = fetchFromGitHub {
     owner = "microsoft";
     repo = "mimalloc";
-    rev = "e2e6e70f8333e58ed0116591ca33a56227db9139";
-    hash = "sha256-62orj4WqFCCsrOZyjdF31AcnaSWixdjkudugHlbZgqI=";
+    rev = "1c842769cd1ef35f044f659804806505b58f0b48";
+    hash = "sha256-dtRITXT07ZdJdvmh+rPNacid82bT7I1EdFPGCstEbD8=";
   };
 
   kklib = stdenv.mkDerivation {

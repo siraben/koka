@@ -16,7 +16,7 @@
       system:
       let
         pkgs = import nixpkgs { inherit system; };
-        version = "3.2.7";
+        version = "3.3.0";
 
         # The whole working tree minus build/VCS noise. mimalloc is a submodule
         # and must be present for kklib to configure.
