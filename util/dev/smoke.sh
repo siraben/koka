@@ -6,8 +6,12 @@
 set -euo pipefail
 
 KOKA="${1:-koka}"
+case "$KOKA" in
+  */*) KOKA="$(cd "$(dirname "$KOKA")" && pwd)/$(basename "$KOKA")" ;;
+esac
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
+cd "$tmp"
 
 cat > "$tmp/smoke.kk" <<'EOF'
 // exercises an effect handler, Perceus-managed lists, and the C backend
@@ -24,7 +28,7 @@ fun main()
   println("smoke:" ++ answer().show)
 EOF
 
-out="$("$KOKA" -v0 -e "$tmp/smoke.kk" 2>&1)"
+out="$("$KOKA" -v0 -e smoke.kk 2>&1)"
 echo "$out"
 
 if ! grep -q "^smoke:42$" <<<"$out"; then
@@ -33,7 +37,7 @@ if ! grep -q "^smoke:42$" <<<"$out"; then
 fi
 
 # The C really has to have been generated and compiled.
-if ! "$KOKA" -v0 -c --showc "$tmp/smoke.kk" 2>/dev/null | grep -q "kk_std_core"; then
+if ! "$KOKA" -v0 -c --showc smoke.kk > generated.c || ! grep -q "kk_std_core" generated.c; then
   echo "smoke test FAILED: --showc produced no recognizable generated C" >&2
   exit 1
 fi
