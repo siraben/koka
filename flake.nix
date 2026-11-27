@@ -41,7 +41,7 @@
           inherit src version;
         };
 
-        # Native libraries the Milestone 3/4 packages bind against.
+        # Native libraries used by koka-packages and the notes service.
         nativeLibs = with pkgs; [
           sqlite
           sqlite.dev
